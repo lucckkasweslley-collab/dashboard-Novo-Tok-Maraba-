@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Plano de Ação — Meta Ads</title>
+<style>
+:root {
+  --bg:#0f172a; --bg2:#1e293b; --bg3:#162032; --border:#334155;
+  --text:#e2e8f0; --text2:#94a3b8; --text3:#cbd5e1;
+  --green:#22c55e; --green-bg:#14532d; --green-txt:#4ade80;
+  --amber:#f59e0b; --amber-bg:#78350f; --amber-txt:#fbbf24;
+  --blue:#38bdf8;  --blue-bg:#0c4a6e;  --blue-txt:#7dd3fc;
+  --gray:#64748b;  --gray-bg:#334155;  --gray-txt:#cbd5e1;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+body{background:var(--bg);color:var(--text);padding:28px;}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:32px;padding:30px 24px;
+  background:linear-gradient(135deg,#1e293b 0%,#162032 100%);
+  border-radius:var(--radius);border:1px solid var(--border);}
+.header h1{font-size:26px;color:#fff;margin-bottom:8px;letter-spacing:-.3px;}
+.header p{font-size:13px;color:var(--text2);}
+.header .tag-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.htag{font-size:11px;padding:4px 12px;border-radius:20px;font-weight:700;
+  background:rgba(255,255,255,0.06);color:var(--text2);border:1px solid var(--border);}
+
+/* LEGENDA */
+.legenda{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;justify-content:center;}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);
+  background:var(--bg2);padding:6px 14px;border-radius:20px;border:1px solid var(--border);}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;margin-bottom:32px;}
+
+.card{background:var(--bg2);border-radius:var(--radius);border-left:6px solid transparent;overflow:hidden;}
+.card.green{border-color:var(--green);}
+.card.amber{border-color:var(--amber);}
+.card.blue {border-color:var(--blue);}
+.card.gray {border-color:var(--gray);}
+
+.card-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);}
+.card-header h2{font-size:17px;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;}
+.b-green{background:var(--green-bg);color:var(--green-txt);}
+.b-amber{background:var(--amber-bg);color:var(--amber-txt);}
+.b-blue {background:var(--blue-bg); color:var(--blue-txt);}
+.b-gray {background:var(--gray-bg); color:var(--gray-txt);}
+
+/* DIMENSÕES */
+.dims{padding:16px 20px;display:flex;flex-direction:column;gap:12px;}
+.dim{background:var(--bg);border-radius:10px;padding:12px 14px;}
+.dim-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.dim-title.pub  {color:#a78bfa;}
+.dim-title.copy {color:#fb923c;}
+.dim-title.vid  {color:#38bdf8;}
+.dim-title.camp {color:var(--ok);}
+.dim-body{font-size:13px;color:var(--text3);line-height:1.55;}
+.dim-body b{color:#fff;}
+.dim-body .tag-acao{display:inline-block;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:10px;margin-bottom:5px;}
+.tag-manter  {background:rgba(34,197,94,.15); color:#4ade80;}
+.tag-pausar  {background:rgba(245,158,11,.15); color:#fbbf24;}
+.tag-refazer {background:rgba(251,146,60,.15); color:#fb923c;}
+.tag-monit   {background:rgba(56,189,248,.15); color:#7dd3fc;}
+.tag-desativ {background:rgba(100,116,139,.2); color:#94a3b8;}
+
+/* PRIORIDADE CARD */
+.prio-card{background:var(--bg2);border-radius:var(--radius);border:1px solid var(--border);
+  padding:22px 24px;margin-bottom:28px;}
+.prio-card h3{font-size:14px;color:var(--text2);text-transform:uppercase;
+  letter-spacing:.7px;margin-bottom:16px;}
+.prio-list{display:flex;flex-direction:column;gap:10px;}
+.prio-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
+  background:var(--bg);border-radius:10px;}
+.prio-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+.prio-num.p1{background:rgba(248,113,113,.2);color:#f87171;}
+.prio-num.p2{background:rgba(245,158,11,.2);color:#fbbf24;}
+.prio-num.p3{background:rgba(34,197,94,.2);color:#4ade80;}
+.prio-num.p4{background:rgba(56,189,248,.2);color:#7dd3fc;}
+.prio-txt{font-size:13px;color:var(--text3);line-height:1.5;}
+.prio-txt b{color:#fff;}
+
+/* TABELA RESUMO */
+.table-wrap{overflow-x:auto;margin-bottom:28px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead tr{background:#1e293b;}
+th{padding:10px 12px;text-align:left;color:var(--text2);font-weight:600;
+  text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--border);}
+td{padding:10px 12px;border-bottom:1px solid rgba(51,65,85,.5);color:var(--text3);vertical-align:top;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.td-criativo{color:#fff;font-weight:700;white-space:nowrap;}
+
+/* FOOTER */
+footer{text-align:center;color:#475569;font-size:12px;margin-top:10px;
+  padding:20px;background:var(--bg2);border-radius:var(--radius);
+  border:1px solid var(--border);line-height:2.2;}
+footer .dest{color:var(--amber);font-weight:600;}
+footer .sub{color:#334155;font-size:11px;margin-top:4px;}
+
+@media(max-width:600px){
+  body{padding:14px;}
+  .cards{grid-template-columns:1fr;}
+  .legenda{gap:6px;}
+  table{font-size:11px;}
+  th,td{padding:8px 8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+  <h1>📊 Plano de Ação — Criativos Meta Ads</h1>
+  <p>Análise multidimensional · Público · Copy · Vídeo · Campanha</p>
+  <div class="tag-row">
+    <span class="htag">📅 15/06/2026</span>
+    <span class="htag">🎬 4 Criativos</span>
+    <span class="htag">🟢 1 Escalar</span>
+    <span class="htag">🔄 1 Refazer</span>
+    <span class="htag">👀 1 Monitorar</span>
+    <span class="htag">⚫ 1 Desativar</span>
+  </div>
+</div>
+
+<!-- ═══ LEGENDA ═══ -->
+<div class="legenda">
+  <div class="leg-item"><span style="color:var(--green)">●</span> ESCALAR — Resultados ótimos, investir mais</div>
+  <div class="leg-item"><span style="color:var(--amber)">●</span> PAUSAR/REFAZER — Gastando sem retorno</div>
+  <div class="leg-item"><span style="color:var(--blue)">●</span> MONITORAR — Promissor, aguardar dados</div>
+  <div class="leg-item"><span style="color:var(--gray)">●</span> DESATIVAR — Sem resultado, encerrar</div>
+</div>
+
+<!-- ═══ PRIORIDADES ═══ -->
+<div class="prio-card">
+  <h3>⚡ Ações Prioritárias Esta Semana</h3>
+  <div class="prio-list">
+    <div class="prio-item">
+      <div class="prio-num p1">1</div>
+      <div class="prio-txt"><b>Pausar MOVEIS agora</b> — está consumindo 63% do budget e trazendo só 36% das conversas. Cada conversa custa R$ 7,20 (quase 3× mais caro que o ideal). Dinheiro escorrendo pelo ralo.</div>
+    </div>
+    <div class="prio-item">
+      <div class="prio-num p1">2</div>
+      <div class="prio-txt"><b>Desativar DIAS_NAMORADOS</b> — CTR de 0,28% e a data já passou. Não há o que salvar aqui. Liberar o orçamento para quem está funcionando.</div>
+    </div>
+    <div class="prio-item">
+      <div class="prio-num p2">3</div>
+      <div class="prio-txt"><b>Produzir 2–3 novas aberturas para LOJA_COSMETICO</b> — o vídeo converte muito bem (CVR 35%), mas perde audiência nos primeiros segundos (Hook 13,2%). Pequena edição com grande impacto.</div>
+    </div>
+    <div class="prio-item">
+      <div class="prio-num p3">4</div>
+      <div class="prio-txt"><b>Monitorar COPA por 7 dias</b> — números incríveis (CVR 70%, CPL R$ 1,13), mas volume ainda pequeno. Deixar rodar e acumular dados antes de qualquer mexida.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CARDS ═══ -->
+<div class="cards">
+
+  <!-- ── LOJA_COSMETICO ── -->
+  <div class="card green">
+    <div class="card-header">
+      <h2>🟢 LOJA_COSMETICO <span class="badge b-green">ESCALAR</span></h2>
+    </div>
+    <div class="dims">
+
+      <div class="dim">
+        <div class="dim-title pub">👥 Público</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-manter">MANTER + EXPANDIR</span><br>
+          <b>Manter</b> o público atual — está convertendo bem (CVR 35%). <b>Criar Lookalike</b> das pessoas que já chamaram no WhatsApp para escalar com qualidade.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title copy">✍️ Copy</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-manter">MANTER + TESTAR</span><br>
+          <b>Manter</b> a copy atual — ela funciona. <b>Testar</b> uma variação com gatilho de urgência: <em>"últimas unidades disponíveis"</em> para empurrar quem ainda está em dúvida.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title vid">🎬 Vídeo</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-refazer">EDITAR ABERTURA</span><br>
+          Só os <b>primeiros 3 segundos</b> precisam mudar — Hook Rate está em 13,2% (baixo). <b>Criar 2–3 versões</b> de abertura com pergunta, dor do cliente ou preço na cara. O restante do vídeo está ótimo, não mexer.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title camp">⚙️ Campanha</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-manter">MANTER ATIVO</span><br>
+          <b>Deixar o CBO investir mais</b> neste criativo. Com as novas aberturas rodando, o algoritmo vai encontrar ainda mais pessoas certas.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── MOVEIS ── -->
+  <div class="card amber">
+    <div class="card-header">
+      <h2>🔄 MOVEIS <span class="badge b-amber">PAUSAR / REFAZER</span></h2>
+    </div>
+    <div class="dims">
+
+      <div class="dim">
+        <div class="dim-title pub">👥 Público</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-refazer">REVISAR</span><br>
+          O público atual parece estar trazendo <b>curiosos, não compradores</b> — CVR de só 17,7% indica que as pessoas clicam mas não se interessam de verdade. <b>Estreitar</b> a segmentação por interesse em móveis, decoração e casa nova.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title copy">✍️ Copy</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-refazer">REESCREVER</span><br>
+          Copy atual não está convencendo. <b>Reescrever</b> com oferta clara e CTA forte de WhatsApp — algo como: <em>"Chama agora e garanta o preço!"</em>. Mostrar o benefício antes de qualquer coisa.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title vid">🎬 Vídeo</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-refazer">REFAZER DO ZERO</span><br>
+          Não adianta editar — o vídeo inteiro precisa ser refeito. <b>Mostrar preço/condição nos primeiros segundos</b>, inserir <b>CTA visual de WhatsApp</b> e usar <b>legendas</b> para quem assiste sem som.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title camp">⚙️ Campanha</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-pausar">PAUSAR AGORA</span><br>
+          <b>Pausar imediatamente</b> a versão atual. Está usando <b>63% do budget</b> e gerando apenas <b>36% das conversas</b>. Cada R$ 1 investido aqui rende menos da metade do que rende nos outros criativos.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── COPA ── -->
+  <div class="card blue">
+    <div class="card-header">
+      <h2>👀 COPA <span class="badge b-blue">MONITORAR</span></h2>
+    </div>
+    <div class="dims">
+
+      <div class="dim">
+        <div class="dim-title pub">👥 Público</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-monit">MANTER</span><br>
+          <b>Não mudar nada no público</b> — ainda há poucos dados para qualquer conclusão. Deixar o algoritmo trabalhar com a segmentação atual.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title copy">✍️ Copy</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-monit">MANTER</span><br>
+          <b>Manter a copy</b> sem alterações. Só avaliar depois que o volume de cliques crescer e os dados ficarem mais confiáveis.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title vid">🎬 Vídeo</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-monit">AGUARDAR</span><br>
+          <b>Não mexer no vídeo agora</b> — CVR de 70% é excepcional. Se quiser mais alcance no futuro, melhorar a abertura (Hook 16,4%) pode ajudar, mas só após confirmar os números com mais volume.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title camp">⚙️ Campanha</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-monit">MONITORAR 7 DIAS</span><br>
+          <b>Deixar rodar</b> e acumular dados por pelo menos 7 dias antes de qualquer decisão. Se os números se confirmarem, este criativo pode ser o próximo a escalar.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── DIAS_NAMORADOS ── -->
+  <div class="card gray">
+    <div class="card-header">
+      <h2>⚫ DIAS_NAMORADOS <span class="badge b-gray">DESATIVAR</span></h2>
+    </div>
+    <div class="dims">
+
+      <div class="dim">
+        <div class="dim-title pub">👥 Público</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-desativ">NÃO É O PROBLEMA</span><br>
+          A segmentação não é a culpada aqui. O problema é o <b>criativo e a data vencida</b>. Não vale ajustar público para um vídeo que vai ser descartado.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title copy">✍️ Copy</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-desativ">DESCARTAR</span><br>
+          Copy de <b>campanha sazonal encerrada</b> — completamente fora de contexto. Não há como aproveitar para outra campanha. Descartar junto com o criativo.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title vid">🎬 Vídeo</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-desativ">APOSENTAR</span><br>
+          <b>CTR de 0,28%</b> — de cada 1.000 pessoas que viram, menos de 3 clicaram. Hook de 6,7% — quase ninguém assiste nem os primeiros segundos. Além disso, a <b>data já passou</b>. Não vale editar.
+        </div>
+      </div>
+
+      <div class="dim">
+        <div class="dim-title camp">⚙️ Campanha</div>
+        <div class="dim-body">
+          <span class="tag-acao tag-desativ">DESATIVAR JÁ</span><br>
+          <b>Desligar imediatamente.</b> O orçamento que está aqui vai direto para os criativos que funcionam — especialmente COPA e LOJA_COSMETICO. <b>Substituir</b> por criativo de campanha ativa.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ TABELA RESUMO ═══ -->
+<div class="prio-card">
+  <h3>📋 Tabela Resumo — Visão Geral</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Criativo</th>
+          <th>Status</th>
+          <th>👥 Público</th>
+          <th>✍️ Copy</th>
+          <th>🎬 Vídeo</th>
+          <th>⚙️ Campanha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-criativo" style="color:var(--ok);">🟢 LOJA_COSMETICO</td>
+          <td><span class="badge b-green">ESCALAR</span></td>
+          <td>Manter + Lookalike</td>
+          <td>Manter + urgência</td>
+          <td>Trocar abertura (2–3 versões)</td>
+          <td>Manter / escalar CBO</td>
+        </tr>
+        <tr>
+          <td class="td-criativo" style="color:var(--warn);">🔄 MOVEIS</td>
+          <td><span class="badge b-amber">REFAZER</span></td>
+          <td>Estreitar segmentação</td>
+          <td>Reescrever c/ CTA WhatsApp</td>
+          <td>Refazer do zero</td>
+          <td>Pausar agora</td>
+        </tr>
+        <tr>
+          <td class="td-criativo" style="color:var(--blue);">👀 COPA</td>
+          <td><span class="badge b-blue">MONITORAR</span></td>
+          <td>Manter</td>
+          <td>Manter</td>
+          <td>Não mexer (aguardar volume)</td>
+          <td>Monitorar 7 dias</td>
+        </tr>
+        <tr>
+          <td class="td-criativo" style="color:var(--gray);">⚫ DIAS_NAMORADOS</td>
+          <td><span class="badge b-gray">DESATIVAR</span></td>
+          <td>—</td>
+          <td>Descartar</td>
+          <td>Aposentar</td>
+          <td>Desativar já</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  🎯 <span class="dest">Prioridade imediata:</span> Pausar MOVEIS + Desativar DIAS_NAMORADOS → liberar budget para COPA e LOJA_COSMETICO<br>
+  🎬 <span class="dest">Produção urgente:</span> Novas aberturas para LOJA_COSMETICO + Vídeo novo para MOVEIS<br>
+  📅 <span class="dest">Próxima análise:</span> Em 7 dias — confirmar volume do COPA e avaliar performance das novas aberturas<br>
+  <div class="sub">📊 Dashboard gerado por DASHBOARD META ADS · MyHub Nitro · 15/06/2026</div>
+</footer>
+
+</body>
+</html>
